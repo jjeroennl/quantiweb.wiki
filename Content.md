@@ -179,7 +179,7 @@ Example:
 ?>
 ```
 
-###content_monify_info
+###content_modify_info
 ``` php
 content_modify_info($id, $info);
 ```
