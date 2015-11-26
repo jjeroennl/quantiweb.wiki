@@ -33,6 +33,7 @@ Thats it!
 the _("#div"); function gives you the correct element, where the # stands for ID. set_html sets the html of the element you've selected using the _() function. get_all(); output's the qhtml page.
 
 **Variables**
+
 Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
 
 The variable syntax looks like this:
