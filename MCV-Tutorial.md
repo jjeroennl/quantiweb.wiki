@@ -18,8 +18,6 @@ Create a file `page.qhtml`
 </html>
 ```
 
-Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
-
 Now we can create the logic behind the page. Create a file `page.php`
 
 ```php
@@ -33,3 +31,28 @@ Now we can create the logic behind the page. Create a file `page.php`
 
 Thats it!
 the _("#div"); function gives you the correct element, where the # stands for ID. set_html sets the html of the element you've selected using the _() function. get_all(); output's the qhtml page.
+
+**Variables**
+Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
+
+The variable syntax looks like this:
+```html
+<html>
+   <div class="header">
+     <h1>My title</h1>
+     <p>Hello, $username</p>
+   </div>
+   <div class="content">
+      <p>Its $day!</p>
+   </div>
+</html>
+```
+
+```php
+<?php
+   $mvc = new Mvc(__FILE__);
+   $mvc->_("$username")->set(system_currentuser());
+   $mvc->_("$day")->set(date("D"));
+   $mvc->get_all();
+?>
+```
