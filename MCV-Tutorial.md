@@ -1,0 +1,35 @@
+The Quantiweb MVC allows you to keep your interface and code separate, and thus cleaner and more secure. This feature is highly in development, but here are some examples on how to use it.
+
+The goal of this tutorial is to make a page that shows "Hello, Your Name" and show's which day of the week it is.
+
+First, you have to create your interface. You can do this in plain HTML. 
+
+Create a file `page.qhtml`
+
+```html
+<html>
+   <div class="header">
+     <h1>My title</h1>
+     <p>Hello, <span id="yourname"></span></p>
+   </div>
+   <div class="content">
+      <p>Its <span id="day"></span>!</p>
+   </div>
+</html>
+```
+
+Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
+
+Now we can create the logic behind the page. Create a file `page.php`
+
+```php
+<?php
+   $mvc = new Mvc(__FILE__);
+   $mvc->_("#yourname")->set_html(system_currentuser());
+   $mvc->_("#day")->set_html(date("D"));
+   $mvc->get_all();
+?>
+```
+
+Thats it!
+the _("#div"); function gives you the correct element, where the # stands for ID. set_html sets the html of the element you've selected using the _() function. get_all(); output's the qhtml page.
