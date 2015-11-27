@@ -26,6 +26,16 @@ Now we can create the logic behind the page. Create a file `page.php`
    $mvc->_("#yourname")->set_html(system_currentuser());
    $mvc->_("#day")->set_html(date("D"));
    $mvc->get_all();
+   //Output:
+   //<html>
+   //<div class="header">
+   //  <h1>My title</h1>
+   //  <p>Hello, <span id="yourname">Username</span></p>
+   //</div>
+   //<div class="content">
+   //  <p>Its <span id="day">10-10-2016</span>!</p>
+   //</div>
+   //</html>
 ?>
 ```
 
