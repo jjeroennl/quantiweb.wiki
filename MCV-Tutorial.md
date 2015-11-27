@@ -32,6 +32,42 @@ Now we can create the logic behind the page. Create a file `page.php`
 Thats it!
 the _("#div"); function gives you the correct element, where the # stands for ID. set_html sets the html of the element you've selected using the _() function. get_all(); output's the qhtml page.
 
+**Hiding stuff**
+You can hide div's with the MVC. This is usefull if you want to make an multistep form for example.
+
+```html
+<html>
+<form id="step1">
+<!-- Your super awesome form here !-->
+</form>
+<form id="step2">
+<!-- Another super awesome form !-->
+</form>
+<form id="step3">
+<!-- This form is a little bit less awesome !-->
+</form>
+</html>
+```
+
+```php
+<?php
+   $mvc = new Mvc(__FILE__);
+   if(step1()){
+      $mvc->_("#step2")->hide();
+      $mvc->_("#step3")->hide();
+   }
+   if(step2()){
+      $mvc->_("#step1")->hide();
+      $mvc->_("#step3")->hide();
+   }
+   if(step3()){
+      $mvc->_("#step1")->hide();
+      $mvc->_("#step2")->hide();
+   }
+   $mvc->get_all();
+?>
+
+
 **Variables**
 
 Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
