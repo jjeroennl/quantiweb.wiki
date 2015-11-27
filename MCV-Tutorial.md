@@ -66,7 +66,7 @@ You can hide div's with the MVC. This is usefull if you want to make an multiste
    }
    $mvc->get_all();
 ?>
-
+```
 
 **Variables**
 
