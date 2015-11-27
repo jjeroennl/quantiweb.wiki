@@ -69,6 +69,25 @@ You can hide elements with the MVC. This is usefull if you want to make an multi
 ?>
 ```
 
+**Forms**
+
+The MVC has some functions only usable on `<input>` and `<textarea>` tags.
+In this example we're going to show the username of the currently signed in user and it's roleid.
+```html
+<form>
+   <input type="text" name="username" id="username" disabled>
+   <input type="text" name="role" id="role" disabled>
+</form>
+```
+```php
+<?php
+   $mvc = new Mvc(__FILE__);
+   $mvc->_("#username")->set_value(system_currentuser());
+   $mvc->_("#role")->set_value(system_getuserinfo(system_currentuser(), "role");
+   $mvc->get_all();
+?>
+```
+
 **Variables**
 
 Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
