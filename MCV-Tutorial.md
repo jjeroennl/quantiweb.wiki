@@ -32,8 +32,9 @@ Now we can create the logic behind the page. Create a file `page.php`
 Thats it!
 the _("#div"); function gives you the correct element, where the # stands for ID. set_html sets the html of the element you've selected using the _() function. get_all(); output's the qhtml page.
 
-**Hiding stuff**
-You can hide div's with the MVC. This is usefull if you want to make an multistep form for example.
+**Hiding elements**
+
+You can hide elements with the MVC. This is usefull if you want to make an multistep form for example.
 
 ```html
 <html>
