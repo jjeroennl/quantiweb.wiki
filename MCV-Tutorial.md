@@ -99,7 +99,14 @@ MVC also allows to change all elements in your page.
   <input type="text">
 </html>
 ```
-
+```php
+<?php
+  $mvc = new Mvc(__FILE__);
+  $mvc->_("input")->addClass("form-control");
+  //This will return 4 times <input type="text" class="form-control">
+  $mvc->get_all();
+?>
+```
 **Variables**
 
 Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
