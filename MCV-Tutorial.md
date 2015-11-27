@@ -88,6 +88,18 @@ In this example we're going to show the username of the currently signed in user
 ?>
 ```
 
+**Changing Elements**
+
+MVC also allows to change all elements in your page.
+```html
+<html>
+  <input type="text">
+  <input type="text">
+  <input type="text">
+  <input type="text">
+</html>
+```
+
 **Variables**
 
 Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
