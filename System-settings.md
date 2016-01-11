@@ -56,10 +56,9 @@ _We want to create a setting "background-color" and we want it to be blue at def
 This are all the default possibilities for [system_getsetting](#system_getsetting) and [system_setsetting](#system_setsetting)
 * websitename
 * websiteslogan
-* default_db
 * plugins
 * index
-* c_perpage
+* content_per_age
 * allow_registration
 * default_role
 * theme
