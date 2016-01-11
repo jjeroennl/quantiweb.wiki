@@ -19,32 +19,23 @@
 [db_entry_exist](https://github.com/jjeroennl/quantiweb/wiki/Database#db_entry_exist)   
 
   <hr>
-  <h3>db_select</h3>
-  <code>db_select($what, $from, $where, $limit, $order, $custom);</code>
+  <h3>Select statement</h3>
+  <code>$select = new Select($tablename);</code>
 
+  Arguments:
   <ul>
-    <li>$what*: String, Name of column you want to get. Use * for all.</li>
-    <li>$from*: String, From which table you want to get the data.</li>
-    <li>$where: Array <br><code>$where = array("collumn_name" => "my value");</code></li>
-    <li>$limit: Integer, maximum results</li>
-    <li>$order: Array <br><code>$order = array("collumn_name" => "DESC/ASC")</code></li>
-    <li>$custom: String, any additional SQL statement</li>
+   <li>$tablename*: string, the name of the table you want to select from.</li>
   </ul>
   Example:<br>
   <i>In this example we want to get all active plugins.</i>
   <br><br>
    ``` php
 <?php
-     $what = "value";
-     $from = "system_settings";
-     $where = array(
-         "setting" => "plugins"
-     )
-     $limit = 1;
-     $query = db_select($what, $from, $where, $limit);
-     while($row = db_grab($query)){
-        echo $row['value'];
-     }
+     $select = new Select("system_settings");
+     $select->where("setting", "plugins");
+     $select->limit(1);
+     $select->order("setting DESC");
+     $select->execute();
 ?>
    ```
   <hr>
