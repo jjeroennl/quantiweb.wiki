@@ -119,8 +119,6 @@ MVC also allows to change all elements in your page.
 ```
 **Variables**
 
-Note that variables are currently not possible (that's why we use `<span>`), but this feature will be included in the future.
-
 The variable syntax looks like this:
 ```html
 <html>
@@ -137,8 +135,8 @@ The variable syntax looks like this:
 ```php
 <?php
    $mvc = new Mvc(__FILE__);
-   $mvc->_("$username")->set(system_currentuser());
-   $mvc->_("$day")->set(date("D"));
+   $mvc->set_var("username", system_currentuser());
+   $mvc->set_var("date", date("D"));
    $mvc->get_all();
 ?>
 ```
